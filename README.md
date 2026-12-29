@@ -179,15 +179,17 @@ Works with **any language** that can produce Cobertura XML, lcov, or JaCoCo cove
 ### Inline Annotations (appear directly on the PR diff)
 
 ```
-warning: src/bar.py#5-8 — Lines 5-8 are not covered by tests
-warning: src/bar.py#15 — Line 15 is not covered by tests
-warning: src/bar.py#22 — Line 22 is not covered by tests
-warning: src/foo.py#13 — Line 13 is not covered by tests
+Warning: src/bar.py lines 5-8 are not covered by tests
+Warning: src/bar.py line 15 is not covered by tests
+Warning: src/bar.py line 22 is not covered by tests
+Warning: src/foo.py line 13 is not covered by tests
 ```
+
+Each annotation is also attached to its file and line, so it renders inline on the PR diff. The path is repeated in the message text because the Actions log view shows only the message.
 
 ### Step Summary (in Actions run UI)
 
-The same coverage table also appears in the **Actions > Job Summary** tab so you can see results without opening the PR.
+The same coverage table also appears in the **Actions > Job Summary** tab so you can see results without opening the PR. Set `summary-title` to head that block when earlier steps in the job have already written to the summary.
 
 ---
 
@@ -308,11 +310,12 @@ jobs:
 | `fail-under` | Minimum acceptable percentage (0-100) | `0` |
 | `fail-on-threshold` | Fail the step when below threshold | `true` |
 
-### Comment Customization
+### Comment & Summary Customization
 
 | Input | Description | Default |
 |-------|-------------|---------|
 | `title` | Optional H2 heading shown at the top of the PR comment (e.g. app name in a monorepo). Empty = no heading. | |
+| `summary-title` | Optional H2 heading shown at the top of the job step summary. Useful when earlier steps already wrote to the summary and you need a separator. Empty = no heading. | |
 
 ### GitHub Integration
 
